@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bddgxc0e8m3r1"]
+
+[ext_resource type="Script" uid="uid://bhghnac4hw7r1" path="res://Versão T1+SB/scripts/agent.gd" id="1_lug0u"]
+[ext_resource type="PackedScene" uid="uid://b3j2ji6fh05pv" path="res://Versão T1+SB/assets/models/personagem.glb" id="2_dg1j7"]
+[ext_resource type="Animation" uid="uid://b1ytpbsodrw7w" path="res://Versão T1+SB/assets/animations/run.res" id="3_qeyy3"]
+[ext_resource type="Animation" uid="uid://v3exuqp3aup8" path="res://Versão T1+SB/assets/animations/walk.res" id="4_nkfwj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qfjfu"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iuhnp"]
+_data = {
+&"run": ExtResource("3_qeyy3"),
+&"walk": ExtResource("4_nkfwj")
+}
+
+[node name="Agent" type="CharacterBody3D" unique_id=1155714343]
+script = ExtResource("1_lug0u")
+idle_anim = &"Idle"
+walk_anim = &"mixamo/walk"
+run_anim = &"mixamo/run"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=134361461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_qfjfu")
+
+[node name="Model" parent="." unique_id=1693946732 instance=ExtResource("2_dg1j7")]
+
+[node name="GeneralSkeleton" parent="Model/Armature" parent_id_path=PackedInt32Array(1693946732, 235619737) index="0" unique_id=148913143]
+bones/0/position = Vector3(0.013645043, 0.8382822, 0.014468554)
+bones/0/rotation = Quaternion(0.069132075, -0.028593445, -0.05064682, 0.99591076)
+bones/3/rotation = Quaternion(0.70441604, 0.06162834, -0.70441604, 0.06162834)
+bones/5/rotation = Quaternion(0.10019734, 0.5860883, 0.17577465, 0.7845791)
+bones/6/rotation = Quaternion(0.70441604, -0.06162834, 0.70441604, 0.06162834)
+bones/8/rotation = Quaternion(0.15528539, -0.68460965, -0.13033259, 0.70014966)
+bones/9/rotation = Quaternion(0.037472486, 0.08967307, 0.9952446, 0.0065453653)
+bones/10/rotation = Quaternion(-0.05144642, 0.67617345, -0.73494285, 0.0013589709)
+bones/11/rotation = Quaternion(-0.13055672, 0.7559771, -0.62856543, 0.1279039)
+bones/12/rotation = Quaternion(-0.051155664, 0.34676808, 0.92893755, -0.1192065)
+bones/13/rotation = Quaternion(0.02275665, 0.9796009, -0.19201799, 0.054712735)
+bones/14/rotation = Quaternion(0.020624505, 0.70480865, -0.709052, -0.00804379)
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1889180737]
+libraries/mixamo = SubResource("AnimationLibrary_iuhnp")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=930824277]
+path_desired_distance = 0.5
+target_desired_distance = 0.8
+avoidance_enabled = true
+radius = 0.4
+neighbor_distance = 5.0
+time_horizon_agents = 1.5
+
+[editable path="Model"]
